@@ -1,20 +1,25 @@
 <h1 align="center">WHITEOUT &nbsp; / &nbsp; DOWNFALL</h1>
 
 <p align="center"><strong>A brick-built Star Wars fan film made with Python and OpenGL</strong><br>
-73 seconds &nbsp; · &nbsp; 2,714 moving pieces &nbsp; · &nbsp; 2,190 frames &nbsp; · &nbsp; An original stereo score</p>
+Episode I &nbsp; · &nbsp; The Frozen Pass &nbsp; · &nbsp; 1 min 57 s &nbsp; · &nbsp; 3,510 frames</p>
 
-<a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/tag/v1.0.0"><img src="docs/hero.jpg" width="100%" alt="Two speeders peel away from a snowbound AT-AT with their cables wrapped around its legs"></a>
+<a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/tag/v2.0.0"><img src="docs/title.jpg" width="100%" alt="The Whiteout Downfall title assembled from 173 gold bricks against the stars"></a>
 
 <p align="center">
-  <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v1.0.0/Whiteout-Downfall.mp4"><strong>Download HD</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v1.0.0/Whiteout-Downfall-4K.mp4"><strong>Download 4K</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v1.0.0/Whiteout-Downfall-Score.flac">Original score</a> &nbsp; · &nbsp;
+  <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v2.0.0/Whiteout-The-Frozen-Pass.mp4"><strong>Download HD</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v2.0.0/Whiteout-The-Frozen-Pass-4K.mp4"><strong>Download 4K</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v2.0.0/Whiteout-Opening.mp4">Opening sequence</a> &nbsp; · &nbsp;
+  <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v2.0.0/The-Last-Transport.flac">Overture</a> &nbsp; · &nbsp;
   <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v1.0.0/Inside-Whiteout.html">Interactive walkthrough</a>
 </p>
 
+The last Rebel transport waits on Kestra. Two rescue pilots turn back for a convoy in the frozen pass. They have used their cables to lift stranded ships out of the ice. Now they have to bring a giant down.
+
+![Two speeders peel away from a snowbound AT-AT with their cables wrapped around its legs](docs/hero.jpg)
+
 A gray 2×4 plate tumbles out of the sky and clicks into the snow. Twenty-four seconds later, it carries the weight of an AT-AT. Keep an eye on that plate when the walker comes apart.
 
-The [full movie](film/Whiteout-Downfall.mp4) is included in the repository as a 36 MB playback copy. The [release](https://github.com/OzAILabs/Whiteout-Downfall/releases/tag/v1.0.0) has the original HD and 4K exports. Download **Inside-Whiteout.html** and open it in a browser to scrub the opening shot and inspect the renderer. It works offline.
+The [extended edition](https://github.com/OzAILabs/Whiteout-Downfall/releases/tag/v2.0.0) adds a 44-second opening. The repository also includes a 36 MB playback copy of the [original 73-second cut](film/Whiteout-Downfall.mp4). The [first release](https://github.com/OzAILabs/Whiteout-Downfall/releases/tag/v1.0.0) has the original HD and 4K exports. Download **Inside-Whiteout.html** and open it in a browser to scrub the opening shot and inspect the renderer. It works offline.
 
 [Render it yourself](#render-it-yourself) · [How the film works](#how-the-film-works) · [Find a shot](#find-a-shot) · [A 15-minute film](#a-15-minute-film)
 
@@ -32,12 +37,14 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe render.py --width 1260 --samples 4 --preview 58.30
 ```
 
-Open **`look/58.30.png`**. You just rendered the cable shot at the top of this page. You can jump directly to a moment because the code can calculate the scene at any time.
+Open **`look/58.30.png`**. You just rendered the cable shot above. You can jump directly to a moment because the code can calculate the scene at any time.
 
 | What to make | PowerShell command | Result |
 | --- | --- | --- |
-| Complete draft | `.\.venv\Scripts\python.exe whiteout.py --draft` | `Downfall-draft.mp4` at 1344 × 576 |
-| Widescreen master | `.\.venv\Scripts\python.exe whiteout.py` | `Downfall-rebuilt.mp4` at 3840 × 1646 |
+| Extended draft | `.\.venv\Scripts\python.exe feature.py --draft` | `Kestra-draft.mp4` at 1344 × 576 |
+| Extended master | `.\.venv\Scripts\python.exe feature.py` | `Kestra-rebuilt.mp4` at 3840 × 1646 |
+| Original draft | `.\.venv\Scripts\python.exe whiteout.py --draft` | `Downfall-draft.mp4` at 1344 × 576 |
+| Original master | `.\.venv\Scripts\python.exe whiteout.py` | `Downfall-rebuilt.mp4` at 3840 × 1646 |
 | Music and effects from code | `.\.venv\Scripts\python.exe whiteout.py --rescore --audio-only` | `look/Final-mix.wav` and refreshed stems |
 | Six seconds of silent picture | `.\.venv\Scripts\python.exe render.py --start 58 --end 64 --width 1344 --samples 5 --fps 30 --out fall.mp4` | `fall.mp4` |
 
@@ -49,12 +56,36 @@ The default export mixes the two supplied FLAC stems. Add `--rescore` to regener
 - If `py` is unavailable, use `python --version` to confirm Python 3.11 and substitute `python` for `py -3.11`.
 - If the renderer cannot create an OpenGL context, check that the graphics driver exposes OpenGL 4.3 in the current session. The preview command above exercises the actual shaders.
 - Run `ffmpeg -hide_banner -encoders | Select-String libx264` to check the video encoder. FFmpeg is separate from the Python packages.
-- The draft should contain 2,190 frames at 30 fps with stereo audio. The full-quality render uses more samples. Drivers and encoder builds can change individual pixels and file sizes.
+- The extended draft has 3,510 frames. The original has 2,190. Both run at 30 fps with stereo audio. The full-quality render uses more samples. Drivers and encoder builds can change individual pixels and file sizes.
 - For the original release, a fresh GitHub clone completed `python whiteout.py --draft --rescore` with the pinned dependencies installed.
 
 </details>
 
+## The opening sequence
+
+| A message in the stars | Sunrise over Kestra |
+| --- | --- |
+| ![Yellow text moving into the distance](docs/crawl.jpg) | ![Ice planet, moon and the rising sun](docs/kestra.jpg) |
+
+The title starts as a grid of letter shapes. [prologue.py](prologue.py) fills each letter with rectangular pieces from the walker's brick library. Each piece tumbles in from a different starting point. At the end of the fanfare the whole title recedes.
+
+For the story text, [orbit.glsl](orbit.glsl) maps the lettering onto a tilted plane. The stud pattern fades with distance so the letters stay readable. The production uses Franklin Gothic Medium from Windows. The script also supports Arial Bold and DejaVu Sans Bold, or set `WHITEOUT_FONT` to the path of a local TrueType font. Alternative fonts can change spacing.
+
+The camera tilts down across the stars. The renderer calculates where each camera ray meets the planet, then combines layers of noise for the surface, ridges and clouds. The cloud cover brightens into the first close-up of the falling brick.
+
+[The Last Transport](overture.py) is a new orchestral cue. The brass phrase returns for the sunrise. [feature.py](feature.py) overlaps its final wind sounds with the original mix and shifts the chapter markers by 44 seconds.
+
+Preview individual shots in extended film time with
+
+```powershell
+.\.venv\Scripts\python.exe prologue.py --width 1260 --preview 2.64 14.3 38.2 44.4
+```
+
+Edit `STORY` in `prologue.py` to rewrite the crawl. Run `python overture.py` after a music change to refresh the cached opening cue. The first extended render creates it automatically.
+
 ## How the film works
+
+**Timing convention** · The walkthrough, sample commands using `render.py`, and shot guide below use the original 73-second timeline. Add 44 seconds to find a shot in the extended edition. The cable launch moves from 00:51.50 to 01:35.50.
 
 Imagine dragging a cube across a Blender viewport. Under your mouse, three numbers change. They record the cube's position in the scene. In this project, a Python function changes those numbers directly. Replace the cube with a brick, give it a destination and a deadline, and you have the beginning of the movie.
 
@@ -210,7 +241,7 @@ wave = np.sin(2 * np.pi * 440 * time)
 | 01:05.50 | Final pass | [Attack cues](action.py) and [debris](fracture.py) |
 | 01:10.07 | One last brick | [Returning plate](fracture.py) |
 
-**Timing tip.** The expanded opening added eight seconds. The preview command uses film time. Many later animation and sound cues use an internal clock eight seconds earlier. For instance, `SLAM = 53.64` becomes 61.64 seconds in the movie. Check [chapters.txt](chapters.txt) when changing the edit.
+**Timing tip.** An earlier expansion of the brick assembly added eight seconds. The preview command uses film time. Many later animation and sound cues use an internal clock eight seconds earlier. For instance, `SLAM = 53.64` becomes 61.64 seconds in the movie. Check [chapters.txt](chapters.txt) when changing the edit.
 
 ## A 15-minute film
 
