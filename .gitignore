@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+/look/*
+!/look/*-stem.flac
+/*.mp4
+/*.wav
+*.log
