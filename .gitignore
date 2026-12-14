@@ -7,4 +7,5 @@ Thumbs.db
 !/look/*-stem.flac
 /*.mp4
 /*.wav
+*.mp3
 *.log

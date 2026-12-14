@@ -140,13 +140,16 @@ vec3 sphere(vec3 bg,vec3 ray,vec3 center,float radius,bool large){
     c+=glow+vec3(.62,.84,1.)*pow(1.-depth,7.)*(.09+2.4*atmosphere);
     return c;
 }
-vec3 orbital(vec2 ndc){
+const float lens=.246;
+vec3 worldRay(vec2 ndc,float rush){
     float turn=ease(32.55,39.17,t);
-    float rush=ease(38.13,44.32,t);
     float pitch=.682*turn+.105*rush;
-    vec3 ray=normalize(vec3(ndc*vec2(size.x/size.y,1.)*.246,1.));
+    vec3 ray=normalize(vec3(ndc*vec2(size.x/size.y,1.)*lens,1.));
     ray.xy=angle(-.084*rush)*ray.xy;
     ray.yz=angle(pitch)*ray.yz;
+    return ray;
+}
+vec3 orbital(vec3 ray,float rush){
     vec3 sky=voidsky(ray);
     if(t<32.7)return sky;
     vec3 axis=normalize(vec3(.073,-.865,1.));
@@ -169,14 +172,16 @@ vec3 orbital(vec2 ndc){
     }
     return c;
 }
-vec3 script(vec3 sky){
-    // Inverse perspective projection onto the plane carrying the type.
-    float y=1.-uv.y;
+vec3 script(vec3 sky,vec3 ray){
+    // The crawl stays in space. Reproject the viewing ray onto the original
+    // plane so that only the scroll advances the letters relative to the stars.
+    vec2 plane=.5+.5*ray.xy/(ray.z*lens*vec2(size.x/size.y,1.));
+    float y=1.-plane.y;
     float horizon=.091;
     float d=(y-horizon)/(1.-horizon);
     if(d<.13)return sky;
     float row=(t-6.21)/1.332-(1./d-1.)/.193;
-    float x=(uv.x-.5)/(.933*d)+.5;
+    float x=(plane.x-.5)/(.933*d)+.5;
     if(x<=0.||x>=1.||row<0.)return sky;
     vec2 wh=textureSize(letters,0);
     vec2 pos=vec2(x*wh.x,row*460.);
@@ -193,18 +198,20 @@ vec3 script(vec3 sky){
     float weight=ease(.39,.97,d);
     vec3 face=vec3(1.46,1.094,.018)*(1.+weight*(knob-.34*ease(.071,.009,cut)));
     float extrude=texture(letters,(pos-vec2(0,5.))/wh).r;
-    float vanish=ease(.242,.434,d)*ease(36.13,31.54,t);
+    float vanish=ease(.242,.434,d)*ease(35.14,31.54,t)*ease(.99,.78,uv.y);
     sky=mix(sky,vec3(.51,.185,.009),extrude*vanish*.75);
     return mix(sky,face,alpha*vanish);
 }
 void main(){
-    vec3 c=orbital(uv*2.-1.);
+    float rush=ease(38.13,44.32,t);
+    vec3 ray=worldRay(uv*2.-1.,rush);
+    vec3 c=orbital(ray,rush);
     if(t<8.4){
         vec4 a=textureLod(logo,uv,0.);
         float fade=ease(8.16,6.07,t);
         c=mix(c,a.rgb+max(0.,1.-a.a)*c,fade);
     }
-    if(t>6.1&&t<36.68)c=script(c);
+    if(t>6.1&&t<35.14)c=script(c,ray);
     o=vec4(c,1.);
 }
 #endif

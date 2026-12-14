@@ -3,13 +3,13 @@
 <p align="center"><strong>A brick-built Star Wars fan film made with Python and OpenGL</strong><br>
 Episode I &nbsp; · &nbsp; The Frozen Pass &nbsp; · &nbsp; 1 min 57 s &nbsp; · &nbsp; 3,510 frames</p>
 
-<a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/tag/v2.0.0"><img src="docs/title.jpg" width="100%" alt="The Whiteout Downfall title assembled from 173 gold bricks against the stars"></a>
+<a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/tag/v2.1.0"><img src="docs/title.jpg" width="100%" alt="The Whiteout Downfall title assembled from 173 gold bricks against the stars"></a>
 
 <p align="center">
-  <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v2.0.0/Whiteout-The-Frozen-Pass.mp4"><strong>Download HD</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v2.0.0/Whiteout-The-Frozen-Pass-4K.mp4"><strong>Download 4K</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v2.0.0/Whiteout-Opening.mp4">Opening sequence</a> &nbsp; · &nbsp;
-  <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v2.0.0/The-Last-Transport.flac">Overture</a> &nbsp; · &nbsp;
+  <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v2.1.0/Whiteout-Final.mp4"><strong>Download HD</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v2.1.0/Whiteout-Final-4K.mp4"><strong>Download 4K</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v2.1.0/Whiteout-Final-Opening.mp4">Opening sequence</a> &nbsp; · &nbsp;
+  <a href="docs/Astra-6.3-QUACK.jpg">YouTube thumbnail</a> &nbsp; · &nbsp;
   <a href="https://github.com/OzAILabs/Whiteout-Downfall/releases/download/v1.0.0/Inside-Whiteout.html">Interactive walkthrough</a>
 </p>
 
@@ -19,7 +19,9 @@ The last Rebel transport waits on Kestra. Two rescue pilots turn back for a conv
 
 A gray 2×4 plate tumbles out of the sky and clicks into the snow. Twenty-four seconds later, it carries the weight of an AT-AT. Keep an eye on that plate when the walker comes apart.
 
-The [extended edition](https://github.com/OzAILabs/Whiteout-Downfall/releases/tag/v2.0.0) adds a 44-second opening. The repository also includes a 36 MB playback copy of the [original 73-second cut](film/Whiteout-Downfall.mp4). The [first release](https://github.com/OzAILabs/Whiteout-Downfall/releases/tag/v1.0.0) has the original HD and 4K exports. Download **Inside-Whiteout.html** and open it in a browser to scrub the opening shot and inspect the renderer. It works offline.
+**[Version 2.1](https://github.com/OzAILabs/Whiteout-Downfall/releases/tag/v2.1.0)** pairs the Star Wars opening music with a revised crawl. At 0:32 the camera starts to tilt toward Kestra. The last words keep receding against the stars and disappear before the planet enters the frame.
+
+The [previous extended cut](https://github.com/OzAILabs/Whiteout-Downfall/releases/tag/v2.0.0) features the original overture, *The Last Transport*. The repository also includes a 36 MB playback copy of the [original 73-second cut](film/Whiteout-Downfall.mp4). The [first release](https://github.com/OzAILabs/Whiteout-Downfall/releases/tag/v1.0.0) has the original HD and 4K exports. Download **Inside-Whiteout.html** and open it in a browser to scrub the opening shot and inspect the renderer. It works offline.
 
 [Render it yourself](#render-it-yourself) · [How the film works](#how-the-film-works) · [Find a shot](#find-a-shot) · [A 15-minute film](#a-15-minute-film)
 
@@ -38,6 +40,17 @@ py -3.11 -m venv .venv
 ```
 
 Open **`look/58.30.png`**. You just rendered the cable shot above. You can jump directly to a moment because the code can calculate the scene at any time.
+
+### Rebuild the v2.1 music edit
+
+The release MP4s include the music. To render that edit yourself, supply the same recording as a local file. The standalone MP3 is excluded from Git. These commands assume it sits one folder above the checkout.
+
+```powershell
+.\.venv\Scripts\python.exe feature.py --draft --opening-music "..\Star Wars.mp3" --out Preview.mp4
+.\.venv\Scripts\python.exe feature.py --opening-music "..\Star Wars.mp3" --out Master.mp4
+```
+
+The edit depends on the timing of that specific recording. Without `--opening-music`, the renderer uses the original synthesized overture and the corrected crawl. You can rebuild that version entirely from the checkout.
 
 | What to make | PowerShell command | Result |
 | --- | --- | --- |
@@ -71,14 +84,16 @@ The title starts as a grid of letter shapes. [prologue.py](prologue.py) fills ea
 
 For the story text, [orbit.glsl](orbit.glsl) maps the lettering onto a tilted plane. The stud pattern fades with distance so the letters stay readable. The production uses Franklin Gothic Medium from Windows. The script also supports Arial Bold and DejaVu Sans Bold, or set `WHITEOUT_FONT` to the path of a local TrueType font. Alternative fonts can change spacing.
 
-The camera tilts down across the stars. The renderer calculates where each camera ray meets the planet, then combines layers of noise for the surface, ridges and clouds. The cloud cover brightens into the first close-up of the falling brick.
+The camera tilts down across the stars. The crawl and starfield use the same viewing ray. That keeps the lettering on its plane in space as the camera turns. The renderer calculates where each ray meets the planet, then combines layers of noise for the surface, ridges and clouds. The cloud cover brightens into the first close-up of the falling brick.
 
-[The Last Transport](overture.py) is a new orchestral cue. The brass phrase returns for the sunrise. [feature.py](feature.py) overlaps its final wind sounds with the original mix and shifts the chapter markers by 44 seconds.
+In the [v2.1 music edit](recut_opening.py), a crossfade from 26.28 to 27.18 seconds joins the opening brass to a later passage. The phrase at 1:23 in the recording lands at 0:34.10 in the film. The music fades into the wind as the first plate comes into view. The brick sounds and the battle mix carry over.
+
+For the original score, [The Last Transport](overture.py) brings back the brass phrase at sunrise. [feature.py](feature.py) overlaps the wind sounds with the assembly mix and shifts the chapter markers by 44 seconds.
 
 Preview individual shots in extended film time with
 
 ```powershell
-.\.venv\Scripts\python.exe prologue.py --width 1260 --preview 2.64 14.3 38.2 44.4
+.\.venv\Scripts\python.exe prologue.py --width 1260 --preview 2.64 14.3 32.5 33.8 34.6 35.2 38.2 44.4
 ```
 
 Edit `STORY` in `prologue.py` to rewrite the crawl. Run `python overture.py` after a music change to refresh the cached opening cue. The first extended render creates it automatically.
